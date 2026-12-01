@@ -26,7 +26,7 @@ The program inserts new elements into the tree, checks for imbalance, and automa
 |---|---|
 | `avl_insertion.cpp` | C++ source code for AVL insertion and balancing. |
 | `AVL_Insertion_Flowchart.docx` | Flowchart illustrating the insertion and balancing process. |
-| `screenshots/` | Evidence of program execution. |
+
 
 ## 4. How to Compile and Run
 
