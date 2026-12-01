@@ -1,38 +1,59 @@
 # AVL Tree Insertion and Balancing
 
-## 1. Project Description
+## 1. Introduction
 
-This project implements an **AVL Tree** using C++. An AVL Tree is a self-balancing Binary Search Tree (BST) in which the height difference between the left and right subtrees of any node is at most one.
+This project implements an AVL Tree using C++. An AVL Tree is a self-balancing Binary Search Tree (BST) in which the height difference between the left and right subtrees of any node is at most one.
 
-The program inserts new elements into the tree, checks for imbalance, and automatically performs rotations to restore the AVL property.
+The main objective is to insert new elements, check whether insertion causes an imbalance, and automatically correct any imbalance using appropriate tree rotations.
 
-## 2. Features
+## 2. Objectives
 
-- Inserts elements using Binary Search Tree rules.
-- Updates node heights after insertion.
-- Calculates the balance factor of each node.
-- Detects and corrects the four AVL imbalance cases:
-  - **LL (Left-Left):** Right rotation.
-  - **RR (Right-Right):** Left rotation.
-  - **LR (Left-Right):** Left rotation followed by right rotation.
-  - **RL (Right-Left):** Right rotation followed by left rotation.
-- Prevents duplicate values from being inserted.
-- Displays inorder and preorder traversals.
-- Displays the final tree structure and its height.
+- Implement insertion of new elements into an AVL Tree.
+- Update the height of nodes after insertion.
+- Calculate the balance factor of each node.
+- Detect imbalance in the AVL Tree.
+- Identify the type of imbalance.
+- Apply the appropriate rotation to restore balance.
 
-## 3. Project Files
+## 3. Balance Factor
+
+The balance factor of a node is calculated using:
+
+\[
+BF = Height(Left Subtree) - Height(Right Subtree)
+\]
+
+A node is balanced when its balance factor is -1, 0, or +1.
+
+A node becomes imbalanced when its balance factor is greater than +1 or less than -1.
+
+## 4. AVL Imbalance Cases and Corrections
+
+The implementation handles the four possible AVL imbalance cases:
+
+| Case | Description | Correction |
+|---|---|---|
+| LL | Left-Left imbalance | Right rotation |
+| RR | Right-Right imbalance | Left rotation |
+| LR | Left-Right imbalance | Left rotation followed by right rotation |
+| RL | Right-Left imbalance | Right rotation followed by left rotation |
+
+## 5. Project Files
 
 | File | Description |
 |---|---|
-| `avl_insertion.cpp` | C++ source code for AVL insertion and balancing. |
-| `AVL_Insertion_Flowchart.docx` | Flowchart illustrating the insertion and balancing process. |
+| `avl_insertion.cpp` | C++ source code implementing AVL insertion and balancing. |
+| `AVL_Insertion_Flowchart.docx` | Flowchart illustrating the AVL insertion and balancing algorithm. |
 
+## 6. Requirements
 
-## 4. How to Compile and Run
+- G++ compiler
+- C++17 support
+- Linux terminal or another compatible command-line environment
 
-Ensure that a C++ compiler such as G++ is installed.
+## 7. Compilation and Execution
 
-Compile the program:
+Compile the program using:
 
 ```bash
 g++ -std=c++17 -Wall -Wextra avl_insertion.cpp -o avl
@@ -44,61 +65,31 @@ Run the executable:
 ./avl
 ```
 
-## 5. Sample Test
+The program prompts the user to enter the number of initial elements, the elements themselves, and a new element to insert.
 
-The program can be tested using the following initial elements:
+It then performs insertion, checks for imbalance, and applies the appropriate rotation when necessary.
 
-```text
-40 30 50 20 60 35 45 46 41 70
-```
+## 8. Testing
 
-Insert the additional element:
+The program can be tested using the following insertion sequences:
 
-```text
-44
-```
+| Case | Initial Elements | New Element |
+|---|---|---|
+| LL | 30, 20, 10 | 5 |
+| RR | 10, 20, 30 | 40 |
+| LR | 30, 10, 20 | 25 |
+| RL | 10, 30, 20 | 25 |
 
-The input sequence is:
+These test cases demonstrate the detection and correction of all four AVL imbalance cases.
 
-```text
-10
-40 30 50 20 60 35 45 46 41 70
-44
-```
-
-## 6. Expected Results
-
-**Inorder Traversal:**
-
-```text
-20 30 35 40 41 44 45 46 50 60 70
-```
-
-**Preorder Traversal with Balance Factors:**
-
-```text
-45(BF:0) 40(BF:0) 30(BF:0) 20(BF:0)
-35(BF:0) 41(BF:-1) 44(BF:0) 50(BF:-1)
-46(BF:0) 60(BF:-1) 70(BF:0)
-```
-
-The resulting tree has a height of 4.
-
-## 7. Time Complexity
+## 9. Time Complexity
 
 | Operation | Time Complexity |
 |---|---|
-| Searching for an insertion position | O(log n) |
+| Searching for insertion position | O(log n) |
 | Insertion and rebalancing | O(log n) |
 | Single rotation | O(1) |
-| Inorder traversal | O(n) |
+| Tree traversal | O(n) |
 
-AVL trees maintain logarithmic height, allowing efficient insertion and searching.
+## 10. Conclusion
 
-## 8. Execution Evidence
-
-A terminal screenshot showing the program being compiled and executed is included in the `screenshots` directory.
-
-## 9. Conclusion
-
-The project demonstrates how AVL Trees maintain balance during insertion. By updating node heights, calculating balance factors, and applying the appropriate rotations, the implementation preserves the AVL property and maintains efficient tree operations.
